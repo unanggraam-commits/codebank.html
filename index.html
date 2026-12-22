@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXQUEUE – Antrean Bank</title>
+<style>
+:root{--navy:#0a2549;--blue:#1d5fd0;--green:#18a057;--gold:#f0b400;--bg:#f2f6fc;--line:#dbe4f1;--txt:#14233d;--mut:#5a6d8b}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid #86b2ff;outline-offset:2px}
+.w{max-width:1080px;margin:0 auto;padding:0 18px}
+header.top{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #0a254914}
+header.top .w{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--navy);font-size:1.15rem}
+.logo svg{width:36px;height:36px}
+.logo small{display:block;font-size:.66rem;color:var(--green);font-weight:600}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav button{background:none;border:0;padding:9px 14px;border-radius:99px;font-weight:600;color:var(--navy);cursor:pointer;transition:.2s}
+nav button:hover{background:var(--bg)}
+nav button.on{background:var(--navy);color:#fff}
+.page{display:none;animation:masuk .45s both}
+.page.on{display:block}
+@keyframes masuk{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(115deg,var(--navy) 58%,#17408a);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;min-height:300px}
+.hero h1{font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.15;margin:40px 0 10px}
+.hero p{color:#c5d4ee;margin-bottom:22px;max-width:40ch}
+.foto{position:relative;align-self:end}
+.foto svg,.foto img{display:block;width:100%;height:auto}
+.foto img{position:absolute;inset:0;height:100%;object-fit:cover}
+.orang{animation:geser 6s ease-in-out infinite alternate}
+@keyframes geser{to{transform:translateX(10px)}}
+.btn{background:var(--green);color:#fff;border:0;border-radius:99px;padding:10px 20px;font-weight:700;cursor:pointer;transition:.15s}
+.btn:hover{filter:brightness(.92);transform:translateY(-1px)}
+.btn.b{background:var(--blue)}.btn.o{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}.btn.r{background:#fff;color:#c0392b;border:1.5px solid #c0392b}
+.btn.s{padding:5px 12px;font-size:.82rem}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.sec{padding:26px 0}
+h2{font-size:1.3rem;color:var(--navy);margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:-30px;position:relative}
+.st{background:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 22px #0a254916;animation:naik .6s both}
+.st:nth-child(2){animation-delay:.08s}.st:nth-child(3){animation-delay:.16s}.st:nth-child(4){animation-delay:.24s}.st:nth-child(5){animation-delay:.32s}
+@keyframes naik{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.st span{font-size:.84rem;color:var(--mut)}.st b{display:block;font-size:2rem;color:var(--navy)}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 6px 18px #0a254910}
+.chart{display:flex;align-items:flex-end;gap:16px;height:190px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.78rem;color:var(--mut);text-align:center}
+.bar i{width:100%;max-width:58px;border-radius:10px 10px 0 0;background:linear-gradient(var(--blue),#5f9bff);height:0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.bar em{font-style:normal;font-weight:700;color:var(--txt)}
+/* ambil antrean */
+.mesin{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+.layan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lay{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px 10px;text-align:center;cursor:pointer;font-weight:700;color:var(--navy);transition:.2s}
+.lay:hover{border-color:var(--blue);transform:translateY(-5px);box-shadow:0 10px 20px #1d5fd022}
+.lay:active{transform:scale(.95)}
+.lay span{display:block;font-size:2.2rem;transition:transform .3s}.lay:hover span{transform:scale(1.2) rotate(-6deg)}
+.slot{background:var(--navy);height:16px;border-radius:10px;margin-bottom:-8px;position:relative;z-index:2}
+.tiket{background:#fff;border-radius:6px 6px 18px 18px;padding:22px 16px 18px;text-align:center;border-top:4px dashed var(--line);box-shadow:0 10px 24px #0a25491f;animation:cetak .8s cubic-bezier(.2,.9,.3,1) both;min-height:170px}
+@keyframes cetak{from{transform:translateY(-110%);opacity:0}to{transform:none;opacity:1}}
+.tiket small{color:var(--mut)}.tiket .no{font-size:3.4rem;font-weight:800;color:var(--blue);line-height:1.1}
+.kosong{color:var(--mut);padding:18px 0;text-align:center}
+/* loket */
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.aktif{background:var(--navy);color:#fff;border-radius:18px;padding:18px;text-align:center}
+.aktif .no{font-size:3rem;font-weight:800;color:#8fe5ae;line-height:1.1}
+.aktif.ping .no{animation:denyut .7s}
+@keyframes denyut{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.25)}100%{transform:none;opacity:1}}
+.tools{display:flex;gap:10px;margin:14px 0 8px;flex-wrap:wrap}
+.tools input,.tools select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;flex:1;min-width:140px}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:600}
+tbody tr{animation:masuk .4s both}
+.tag{padding:3px 11px;border-radius:99px;font-size:.78rem;font-weight:700;background:#e4edff;color:var(--blue)}
+.tag.Dipanggil{background:#fff1cc;color:#9a6a00}.tag.Sedang{background:#d9f3e3;color:#12803f}.tag.Selesai{background:#e7ebf1;color:var(--mut)}.tag.Dibatalkan{background:#fde3e3;color:#c0392b}
+/* display */
+.disp{background:var(--navy);color:#fff;border-radius:24px;padding:32px;text-align:center}
+.disp .no{font-size:clamp(4rem,14vw,8rem);font-weight:800;line-height:1.05;color:#8fe5ae}
+.disp .no.flip{animation:flip .8s}
+@keyframes flip{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
+.bel{display:inline-block;font-size:2rem}.bel.goyang{animation:goyang .8s}
+@keyframes goyang{20%{transform:rotate(25deg)}40%{transform:rotate(-25deg)}60%{transform:rotate(18deg)}80%{transform:rotate(-12deg)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#e4edff;color:var(--blue);padding:7px 14px;border-radius:12px;font-weight:700;animation:naik .4s both}
+.chip.dua{background:#fff1cc;color:#9a6a00}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mut{color:var(--mut)}
+#toast{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:30}
+#toast div{background:var(--navy);color:#fff;padding:11px 16px;border-radius:12px;border-left:5px solid #8fe5ae;animation:masuk .3s both}
+#toast div.gagal{border-color:#ff8a8a}
+footer{padding:26px 0;color:var(--mut);font-size:.82rem;text-align:center}
+@media(max-width:780px){.hero .w,.mesin,.grid2{grid-template-columns:1fr}.hero .foto{max-width:420px;margin:0 auto}nav{margin-left:0;width:100%}nav button{padding:8px 11px;font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="w">
+ <div class="logo"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0a2549"/><polygon points="20,7 33,15 7,15" fill="#f0b400"/><g fill="#fff"><rect x="10" y="17" width="3.5" height="11"/><rect x="18.2" y="17" width="3.5" height="11"/><rect x="26.5" y="17" width="3.5" height="11"/></g><rect x="8" y="29.5" width="24" height="3.5" fill="#18a057"/></svg><span>NEXQUEUE<small>Antrean Bank Digital</small></span></div>
+ <nav id="nav">
+  <button data-p="beranda" class="on">Beranda</button><button data-p="ambil">Ambil Antrean</button><button data-p="loket">Loket</button><button data-p="display">Layar</button><button data-p="laporan">Laporan</button>
+ </nav>
+</div></header>
+
+<!-- BERANDA -->
+<main>
+<div class="page on" id="p-beranda">
+ <div class="hero"><div class="w">
+  <div><h1>Antre di bank jadi cepat dan tertib.</h1><p>Pilih layanan, ambil nomor, lalu tunggu dipanggil. Siapa datang lebih dulu, dilayani lebih dulu.</p><button class="btn" onclick="buka('ambil')">Ambil Nomor Antrean</button><br><br></div>
+  <!-- FOTO BANK: taruh file foto/bank.jpg untuk mengganti ilustrasi -->
+  <div class="foto">
+   <svg viewBox="0 0 420 270" role="img" aria-label="Gedung bank">
+    <rect y="240" width="420" height="30" fill="#17408a"/>
+    <polygon points="50,90 210,30 370,90" fill="#18a057"/><rect x="66" y="90" width="288" height="150" fill="#fff"/>
+    <text x="210" y="82" font-size="16" font-weight="800" text-anchor="middle" fill="#fff">BANK NUSANTARA</text>
+    <g fill="#dbe4f1"><rect x="84" y="100" width="18" height="140"/><rect x="128" y="100" width="18" height="140"/><rect x="274" y="100" width="18" height="140"/><rect x="318" y="100" width="18" height="140"/></g>
+    <rect x="170" y="140" width="80" height="100" fill="#0a2549"/><rect x="176" y="146" width="33" height="94" fill="#2f6fdd" opacity=".6"/><rect x="211" y="146" width="33" height="94" fill="#2f6fdd" opacity=".6"/>
+    <g class="orang"><circle cx="30" cy="206" r="9" fill="#f1c7a0"/><rect x="20" y="217" width="20" height="23" rx="7" fill="#f0b400"/><circle cx="395" cy="206" r="9" fill="#e9b98f"/><rect x="385" y="217" width="20" height="23" rx="7" fill="#fff"/></g>
+   </svg>
+   <img src="foto/bank.jpg" alt="Foto kantor bank" onerror="this.remove()">
+  </div>
+ </div></div>
+ <div class="w">
+  <div class="stats" id="stats"></div>
+  <div class="sec"><div class="card"><h2>Jumlah antrean per status</h2><div class="chart" id="chart"></div></div></div>
+ </div>
+</div>
+
+<!-- AMBIL ANTREAN -->
+<div class="page" id="p-ambil"><div class="w sec">
+ <h2>Pilih jenis layanan Anda</h2>
+ <div class="mesin">
+  <div class="layan" id="layan"></div>
+  <div><div class="slot"></div><div id="tiketBox"><div class="tiket"><div class="kosong">Nomor antrean Anda akan tercetak di sini.</div></div></div></div>
+ </div>
+</div></div>
+
+<!-- LOKET -->
+<div class="page" id="p-loket"><div class="w sec">
+ <div class="grid2">
+  <div class="card"><h2>Loket petugas</h2>
+   <div class="aktif" id="aktifBox"><small>Sedang diproses</small><div class="no" id="aktifNo">---</div><div id="aktifInfo" class="mut" style="color:#b8c9e8">Belum ada panggilan</div></div>
+   <div class="ctl">
+    <button class="btn" onclick="panggilBerikutnya()">Panggil Berikutnya</button>
+    <button class="btn o" onclick="panggilUlang()">Panggil Ulang</button>
+    <button class="btn b" onclick="selesaiLayanan()">Selesai</button>
+    <button class="btn r" onclick="batalkanAktif()">Batalkan</button>
+   </div></div>
+  <div class="card"><h2>Menunggu</h2><div class="chips" id="urutan"></div></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h2>Daftar antrean</h2>
+  <div class="tools"><input id="cari" type="search" placeholder="Cari nomor antrean"><select id="filter"></select></div>
+  <div class="wrap"><table><thead><tr><th>Nomor</th><th>Layanan</th><th>Waktu</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tbody"></tbody></table></div>
+ </div>
+</div></div>
+
+<!-- DISPLAY -->
+<div class="page" id="p-display"><div class="w sec">
+ <div class="disp"><span class="bel" id="bel">🔔</span><p>Nomor dipanggil</p><div class="no" id="dNo">---</div><p id="dInfo">Belum ada panggilan</p></div>
+ <div class="grid2" style="margin-top:16px">
+  <div class="card"><h2>Berikutnya</h2><div class="chips" id="dNext"></div></div>
+  <div class="card"><h2>Daftar menunggu</h2><div class="chips" id="dWait"></div></div>
+ </div>
+</div></div>
+
+<!-- LAPORAN -->
+<div class="page" id="p-laporan"><div class="w sec">
+ <div class="stats" id="lapStat" style="margin-top:0"></div>
+ <div class="card" style="margin-top:16px"><h2>Antrean per layanan</h2><div class="chart" id="lapChart"></div></div>
+ <div class="card" style="margin-top:16px"><h2>Rincian layanan dan status</h2><div class="wrap"><table id="matriks"></table></div></div>
+</div></div>
+</main>
+<footer>NEXQUEUE · simulasi sistem antrean bank untuk pembelajaran Algoritma dan Pemrograman · <a href="#" onclick="resetData();return false">Reset data contoh</a></footer>
+<div id="toast" aria-live="polite"></div>
+
+<script>
+/* ===== 1. DATA ===== */
+const KEY = "nexqueue_v3";
+const LAYANAN = [["Customer Service", "🎧"], ["Teller", "💵"], ["Konsultasi", "💬"]];
+const STATUS = ["Menunggu", "Sedang dilayani", "Selesai", "Dibatalkan"];
+let db = { antrean: [], counter: 0 };      // antrean = array berurutan (queue FIFO)
+let halaman = "beranda";
+
+function dataContoh() {
+  db = { antrean: [], counter: 0 };
+  ["Customer Service", "Teller", "Konsultasi", "Customer Service"].forEach(l => tambahAntrean(l));
+}
+function simpan() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} }
+function muat() {
+  try { const t = localStorage.getItem(KEY); if (t) { db = JSON.parse(t); return; } } catch (e) {}
+  dataContoh(); simpan();
+}
+function resetData() {
+  if (!confirm("Kembalikan ke data contoh?")) return;
+  dataContoh(); simpan(); render(); notif("Data dikembalikan ke contoh.");
+}
+
+/* ===== 2. UTILITAS ===== */
+function notif(pesan, ok = true) {
+  const d = document.createElement("div"); d.textContent = pesan; if (!ok) d.className = "gagal";
+  document.getElementById("toast").appendChild(d); setTimeout(() => d.remove(), 3000);
+}
+function jam(ms) { return new Date(ms).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }); }
+function cls(s) { return s.split(" ")[0]; }
+function cari(id) { for (let i = 0; i < db.antrean.length; i++) if (db.antrean[i].id === id) return db.antrean[i]; return null; }
+function aktif() {
+  for (let i = 0; i < db.antrean.length; i++) {
+    const s = db.antrean[i].status;
+    if (s === "Dipanggil" || s === "Sedang dilayani") return db.antrean[i];
+  }
+  return null;
+}
+// animasi angka naik dari nilai lama ke nilai baru
+function hitungNaik(el, tujuan) {
+  if (typeof tujuan !== "number") { el.textContent = tujuan; return; }
+  const awal = Number(el.dataset.v || 0); el.dataset.v = tujuan;
+  const mulai = performance.now();
+  (function langkah(t) {
+    const p = Math.min((t - mulai) / 700, 1);
+    el.textContent = Math.round(awal + (tujuan - awal) * p);
+    if (p < 1) requestAnimationFrame(langkah);
+  })(mulai);
+}
+// animasi tinggi batang grafik
+function batang(wadah, data, maks) {
+  let h = "";
+  for (let i = 0; i < data.length; i++) h += '<div class="bar"><em>' + data[i][1] + '</em><i data-h="' + Math.round(data[i][1] / maks * 130) + '"></i>' + data[i][0] + "</div>";
+  wadah.innerHTML = h;
+  requestAnimationFrame(() => requestAnimationFrame(() => wadah.querySelectorAll("i").forEach(b => b.style.height = b.dataset.h + "px")));
+}
+
+/* ===== 3. LOGIKA ANTREAN ===== */
+function tambahAntrean(layanan) {
+  db.counter++;
+  const no = "A" + String(db.counter).padStart(3, "0");
+  const q = { id: db.counter, no, layanan, status: "Menunggu", daftar: Date.now(), mulai: null, selesai: null };
+  db.antrean.push(q);                                 // masuk di belakang (FIFO)
+  return q;
+}
+/* WHILE LOOP: lewati antrean yang bukan "Menunggu" (batal / sudah diproses) */
+function cariBerikutnya() {
+  let i = 0;
+  while (i < db.antrean.length && db.antrean[i].status !== "Menunggu") i++;
+  return i < db.antrean.length ? db.antrean[i] : null;
+}
+function daftarMenunggu() {
+  const hasil = []; let i = 0;
+  while (i < db.antrean.length) { if (db.antrean[i].status === "Menunggu") hasil.push(db.antrean[i]); i++; }
+  return hasil;
+}
+function ambilNomor(layanan) {
+  const q = tambahAntrean(layanan); simpan();
+  document.getElementById("tiketBox").innerHTML =
+    '<div class="tiket"><small>Nomor antrean Anda</small><div class="no">' + q.no + "</div><b>" + layanan + "</b><br><small>" + daftarMenunggu().length + " nasabah menunggu · " + jam(q.daftar) + "</small></div>";
+  notif("Nomor " + q.no + " (" + layanan + ") berhasil dibuat.");
+}
+function panggilBerikutnya() {
+  if (aktif()) return notif("Selesaikan atau batalkan antrean aktif dulu.", false);
+  const q = cariBerikutnya();
+  if (!q) return notif("Tidak ada antrean yang menunggu.", false);
+  q.status = "Sedang dilayani"; q.mulai = Date.now();   // otomatis langsung dilayani
+  simpan(); render(); suara(q); notif("Memanggil " + q.no + ", langsung dilayani.");
+}
+function panggilUlang() {
+  const q = aktif();
+  if (!q) return notif("Belum ada antrean yang dipanggil.", false);
+  suara(q); denyut(); notif("Memanggil ulang " + q.no);
+}
+function ubahStatus(id, tujuan) {
+  const q = cari(id);
+  if (!q) return notif("Antrean tidak ditemukan.", false);
+  if (tujuan === "Dipanggil") {                        // CONDITIONAL: syarat tiap perpindahan status
+    if (q.status !== "Menunggu") return notif("Hanya antrean menunggu yang bisa dipanggil.", false);
+    if (aktif()) return notif("Masih ada antrean aktif.", false);
+    if (q !== cariBerikutnya()) return notif("Harus urut (FIFO). Panggil " + cariBerikutnya().no + " dulu.", false);
+    q.status = "Sedang dilayani"; q.mulai = Date.now(); suara(q);   // dipanggil = langsung dilayani
+  } else if (tujuan === "Selesai") {
+    if (q.status !== "Sedang dilayani") return notif("Mulai pelayanan dulu.", false);
+    q.status = "Selesai"; q.selesai = Date.now();
+  } else if (tujuan === "Dibatalkan") {
+    if (q.status === "Selesai" || q.status === "Dibatalkan") return notif("Antrean ini sudah berakhir.", false);
+    q.status = "Dibatalkan";
+  } else return;
+  simpan(); render(); notif(q.no + " → " + q.status);
+}
+function selesaiLayanan() { const q = aktif(); q ? ubahStatus(q.id, "Selesai") : notif("Tidak ada pelayanan berjalan.", false); }
+function batalkanAktif() { const q = aktif(); q ? ubahStatus(q.id, "Dibatalkan") : notif("Tidak ada antrean aktif.", false); }
+function suara(q) {
+  if (!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance("Nomor antrean " + q.no.split("").join(" ") + ", silakan menuju loket " + q.layanan);
+  u.lang = "id-ID"; speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+function denyut() {                                    // animasi saat nomor dipanggil
+  const a = document.getElementById("aktifBox"), b = document.getElementById("bel");
+  a.classList.remove("ping"); b.classList.remove("goyang"); void a.offsetWidth;
+  a.classList.add("ping"); b.classList.add("goyang");
+}
+
+/* ===== 4. PERHITUNGAN ===== */
+function hitungStatus() {                              // FOR LOOP
+  const h = {};
+  for (let i = 0; i < STATUS.length; i++) h[STATUS[i]] = 0;
+  for (let i = 0; i < db.antrean.length; i++) h[db.antrean[i].status]++;
+  return h;
+}
+function rataWaktu() {
+  let total = 0, n = 0;
+  for (let i = 0; i < db.antrean.length; i++) {
+    const q = db.antrean[i];
+    if (q.status === "Selesai" && q.mulai && q.selesai) { total += q.selesai - q.mulai; n++; }
+  }
+  return n ? (total / n / 60000).toFixed(1) + " mnt" : "-";
+}
+function matriksLayanan() {                            // NESTED LOOP: layanan x status
+  const m = {};
+  for (let l = 0; l < LAYANAN.length; l++) {
+    m[LAYANAN[l][0]] = {};
+    for (let s = 0; s < STATUS.length; s++) {
+      let jml = 0;
+      for (let i = 0; i < db.antrean.length; i++)
+        if (db.antrean[i].layanan === LAYANAN[l][0] && db.antrean[i].status === STATUS[s]) jml++;
+      m[LAYANAN[l][0]][STATUS[s]] = jml;
+    }
+  }
+  return m;
+}
+
+/* ===== 5. TAMPILAN ===== */
+function buka(p) {
+  halaman = p;
+  document.querySelectorAll(".page").forEach(e => e.classList.toggle("on", e.id === "p-" + p));
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.p === p));
+  window.scrollTo({ top: 0, behavior: "smooth" }); render();
+}
+function render() {
+  if (halaman === "beranda") rBeranda();
+  else if (halaman === "loket") rLoket();
+  else if (halaman === "display") rDisplay();
+  else if (halaman === "laporan") rLaporan();
+}
+function kartu(arr) {
+  let s = "";
+  for (let i = 0; i < arr.length; i++) s += '<div class="st"><span>' + arr[i][0] + '</span><b data-v="0">' + (typeof arr[i][1] === "number" ? 0 : arr[i][1]) + "</b></div>";
+  return s;
+}
+function isiKartu(id, arr) {
+  const el = document.getElementById(id);
+  if (el.children.length !== arr.length) el.innerHTML = kartu(arr);
+  for (let i = 0; i < arr.length; i++) hitungNaik(el.children[i].querySelector("b"), arr[i][1]);
+}
+function rBeranda() {
+  const h = hitungStatus();
+  isiKartu("stats", [["Total antrean", db.antrean.length], ["Menunggu", h["Menunggu"]], ["Sedang dilayani", h["Sedang dilayani"]], ["Selesai", h["Selesai"]], ["Rata-rata layanan", rataWaktu()]]);
+  let maks = 1; const d = [];
+  for (let i = 0; i < STATUS.length; i++) { d.push([STATUS[i], h[STATUS[i]]]); if (h[STATUS[i]] > maks) maks = h[STATUS[i]]; }
+  batang(document.getElementById("chart"), d, maks);
+}
+function chips(arr, kelas) {
+  if (!arr.length) return '<span class="mut">Tidak ada antrean.</span>';
+  let h = "";
+  for (let i = 0; i < arr.length; i++) h += '<span class="chip ' + (kelas || "") + '" style="animation-delay:' + i * 60 + 'ms">' + arr[i].no + " · " + arr[i].layanan + "</span>";
+  return h;
+}
+function aksi(q) {                                     // CONDITIONAL: tombol sesuai status
+  const id = q.id;
+  if (q.status === "Menunggu") return '<button class="btn s" onclick="ubahStatus(' + id + ',\'Dipanggil\')">Panggil</button> <button class="btn r s" onclick="ubahStatus(' + id + ',\'Dibatalkan\')">Batal</button>';
+  if (q.status === "Sedang dilayani") return '<button class="btn b s" onclick="ubahStatus(' + id + ',\'Selesai\')">Selesai</button> <button class="btn r s" onclick="ubahStatus(' + id + ',\'Dibatalkan\')">Batal</button>';
+  return "-";
+}
+function rLoket() {
+  const q = aktif();
+  const no = document.getElementById("aktifNo"), baru = q ? q.no : "---";
+  if (no.textContent !== baru) { no.textContent = baru; denyut(); }
+  document.getElementById("aktifInfo").textContent = q ? q.layanan + " · " + q.status : "Belum ada panggilan";
+  document.getElementById("urutan").innerHTML = chips(daftarMenunggu());
+  const kata = document.getElementById("cari").value.toLowerCase(), f = document.getElementById("filter").value;
+  let baris = "";
+  for (let i = 0; i < db.antrean.length; i++) {        // FOR LOOP: tampilkan semua data
+    const x = db.antrean[i];
+    if (x.no.toLowerCase().indexOf(kata) < 0 || (f && x.status !== f)) continue;
+    baris += '<tr style="animation-delay:' + Math.min(i, 10) * 40 + 'ms"><td><b>' + x.no + "</b></td><td>" + x.layanan + "</td><td>" + jam(x.daftar) +
+      '</td><td><span class="tag ' + cls(x.status) + '">' + x.status + "</span></td><td>" + aksi(x) + "</td></tr>";
+  }
+  document.getElementById("tbody").innerHTML = baris || '<tr><td colspan="5" class="mut">Data tidak ditemukan.</td></tr>';
+}
+function rDisplay() {
+  const q = aktif(), m = daftarMenunggu(), no = document.getElementById("dNo"), baru = q ? q.no : "---";
+  if (no.textContent !== baru) { no.textContent = baru; no.classList.remove("flip"); void no.offsetWidth; no.classList.add("flip"); if (q) denyut(); }
+  document.getElementById("dInfo").textContent = q ? "Layanan " + q.layanan : "Belum ada panggilan";
+  document.getElementById("dNext").innerHTML = m.length ? chips([m[0]], "dua") : '<span class="mut">Tidak ada.</span>';
+  document.getElementById("dWait").innerHTML = chips(m);
+}
+function rLaporan() {
+  const h = hitungStatus();
+  isiKartu("lapStat", [["Pelanggan dilayani", h["Selesai"]], ["Antrean dibatalkan", h["Dibatalkan"]], ["Rata-rata layanan", rataWaktu()]]);
+  const m = matriksLayanan(); const d = []; let maks = 1;
+  let t = "<thead><tr><th>Layanan</th>"; for (let s = 0; s < STATUS.length; s++) t += "<th>" + STATUS[s] + "</th>"; t += "<th>Total</th></tr></thead><tbody>";
+  for (let l = 0; l < LAYANAN.length; l++) {
+    let tot = 0; t += "<tr><td><b>" + LAYANAN[l][0] + "</b></td>";
+    for (let s = 0; s < STATUS.length; s++) { const n = m[LAYANAN[l][0]][STATUS[s]]; tot += n; t += "<td>" + n + "</td>"; }
+    t += "<td><b>" + tot + "</b></td></tr>"; d.push([LAYANAN[l][0], tot]); if (tot > maks) maks = tot;
+  }
+  document.getElementById("matriks").innerHTML = t + "</tbody>";
+  batang(document.getElementById("lapChart"), d, maks);
+}
+
+/* ===== 6. EVENT & START ===== */
+document.getElementById("nav").addEventListener("click", e => { if (e.target.dataset.p) buka(e.target.dataset.p); });
+document.getElementById("cari").addEventListener("input", rLoket);
+document.getElementById("filter").addEventListener("change", rLoket);
+window.addEventListener("storage", e => { if (e.key === KEY) { muat(); render(); } });
+(function init() {
+  let l = "";
+  for (let i = 0; i < LAYANAN.length; i++) l += '<button class="lay" onclick="ambilNomor(\'' + LAYANAN[i][0] + '\')"><span>' + LAYANAN[i][1] + "</span>" + LAYANAN[i][0] + "</button>";
+  document.getElementById("layan").innerHTML = l;
+  let f = '<option value="">Semua status</option>';
+  for (let i = 0; i < STATUS.length; i++) f += "<option>" + STATUS[i] + "</option>";
+  document.getElementById("filter").innerHTML = f;
+  muat(); render();
+})();
+</script>
+</body>
+</html>
